@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+	
+    <title>Zoho ERP Sales Order</title>
+	<!-- <link rel="stylesheet" href="./css/style.css"> -->
+	 <style>
+		/* ===== Global ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    padding:30px;
+    color:#333;
+}
+
+/* ===== Main Container ===== */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ===== Cards ===== */
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#1e3a8a;
+}
+
+/* ===== Form ===== */
+
+.form-row{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+input,
+select{
+    min-width:250px;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 5px rgba(37,99,235,0.3);
+}
+
+/* ===== Buttons ===== */
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.load-btn{
+    background:#0ea5e9;
+}
+
+.load-btn:hover{
+    background:#0284c7;
+}
+
+.complete-btn{
+    background:#16a34a;
+}
+
+.complete-btn:hover{
+    background:#15803d;
+}
+
+/* ===== Table ===== */
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:14px;
+    text-align:left;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+table tr:hover{
+    background:#f9fafb;
+}
+
+/* ===== Status ===== */
+
+.status-draft{
+    color:#d97706;
+    font-weight:bold;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:768px){
+
+    .form-row{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    input,
+    select,
+    button{
+        width:100%;
+    }
+}
+	 </style>
+</head>
+<body>
+
+
+    <h2>Create Sales Order</h2>
+
+    <input
+    type="text"
+    id="customerSearch"
+    list="customerList"
+    placeholder="Search Customer by Name or Mobile">
+
+<datalist id="customerList"></datalist>
+
+<input
+    type="hidden"
+    id="customerId">
+<br><br>
+
+<select id="itemId">
+    <option value="">Loading Items...</option>
+</select>
+<br><br>
+
+<input type="number" id="qty" placeholder="Quantity">
+<br><br>
+
+<button onclick="createSO()">
+    Create SO
+</button>
+
+<h2>Draft Sales Orders</h2>
+
+<button onclick="loadSalesOrders()">
+Load Orders
+</button>
+
+<br><br>
+
+<table border="1" id="soTable">
+
+<thead>
+<tr>
+<th>SO Number</th>
+<th>Customer</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+<script src="./js/extension.js"></script>
+
+
+</body>
+</html>

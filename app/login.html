@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zoho ERP Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-container{
+            width:400px;
+            background:white;
+            padding:40px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .logo h1{
+            color:#0066ff;
+        }
+
+        .input-group{
+            margin-bottom:20px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+            color:#555;
+            font-weight:bold;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:14px;
+        }
+
+        .input-group input:focus{
+            outline:none;
+            border-color:#0066ff;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:12px;
+            background:#0066ff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .login-btn:hover{
+            background:#0052cc;
+        }
+
+        .error{
+            color:red;
+            text-align:center;
+            margin-top:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <h1>Zoho ERP</h1>
+            <p>Sales Order Portal</p>
+        </div>
+
+        <div class="input-group">
+            <label>Username</label>
+            <select id="username">
+    <option value="">
+        Loading Users...
+    </option>
+</select>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password">
+        </div>
+
+        <button
+            class="login-btn"
+            onclick="login()">
+            Login
+        </button>
+
+        <div
+            id="errorMsg"
+            class="error">
+        </div>
+
+    </div>
+
+    <script>
+
+// =====================
+// LOAD USERS
+// =====================
+
+async function loadUsers() {
+
+    try {
+
+        const response =
+        await fetch(
+            "http://localhost:4000/users"
+        );
+
+        const data =
+        await response.json();
+
+        console.log(data);
+
+        const dropdown =
+        document.getElementById(
+            "username"
+        );
+
+        dropdown.innerHTML =
+        '<option value="">Select User</option>';
+
+        data.users.forEach(user => {
+
+            dropdown.innerHTML += `
+                <option value="${user.user_id}">
+                    ${user.name}
+                </option>
+            `;
+        });
+
+    } catch(error) {
+
+        console.error(error);
+
+        document.getElementById(
+            "errorMsg"
+        ).innerHTML =
+        "Unable to load users";
+    }
+}
+
+
+// =====================
+// LOGIN
+// =====================
+
+async function login() {
+
+    const userId =
+    document.getElementById(
+        "username"
+    ).value;
+
+    const password =
+    document.getElementById(
+        "password"
+    ).value;
+
+    try {
+
+        const response =
+        await fetch(
+            "http://localhost:4000/login",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":
+                    "application/json"
+                },
+
+                body:JSON.stringify({
+                    userId,
+                    password
+                })
+            }
+        );
+
+        const result =
+        await response.json();
+
+        if(result.success){
+
+            localStorage.setItem(
+                "loggedInUser",
+                result.user.user_id
+            );
+
+            localStorage.setItem(
+                "loggedInUserName",
+                result.user.name
+            );
+
+            window.location.href =
+            "widget.html";
+
+        } else {
+
+            document.getElementById(
+                "errorMsg"
+            ).innerHTML =
+            result.message;
+        }
+
+    } catch(error){
+
+        console.error(error);
+
+        document.getElementById(
+            "errorMsg"
+        ).innerHTML =
+        "Login Failed";
+    }
+}
+
+
+// =====================
+// PAGE LOAD
+// =====================
+
+loadUsers();
+
+</script>
+
+</body>
+</html>

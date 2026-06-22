@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Create Customer</title>
+
+```
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Segoe UI,sans-serif;
+    }
+
+    body{
+        background:#f4f7fc;
+        padding:30px;
+    }
+
+    .card{
+        max-width:700px;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    h2{
+        margin-bottom:20px;
+        color:#2563eb;
+    }
+
+    .form-group{
+        margin-bottom:15px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:5px;
+        font-weight:600;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        border:1px solid #ccc;
+        border-radius:6px;
+    }
+
+    button{
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:6px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+    }
+
+    .required{
+        color:red;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="card">
+
+```
+<h2>Create Customer</h2>
+
+<div class="form-group">
+    <label>
+        Contact Name
+        <span class="required">*</span>
+    </label>
+
+    <input
+        type="text"
+        id="contactName"
+        placeholder="Enter Contact Name">
+</div>
+
+<div class="form-group">
+    <label>Company Name</label>
+
+    <input
+        type="text"
+        id="companyName"
+        placeholder="Company Name">
+</div>
+
+<div class="form-group">
+    <label>Contact Person</label>
+
+    <input
+        type="text"
+        id="firstName"
+        placeholder="Contact Person Name">
+</div>
+
+<div class="form-group">
+    <label>Email</label>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Email">
+</div>
+
+<div class="form-group">
+    <label>Mobile</label>
+
+    <input
+        type="text"
+        id="mobile"
+        placeholder="Mobile Number">
+</div>
+
+<button onclick="createCustomer()">
+    Create Customer
+</button>
+```
+
+</div>
+
+<script>
+
+async function createCustomer(){
+
+    const contactName =
+    document.getElementById(
+        "contactName"
+    ).value.trim();
+
+    if(!contactName){
+
+        alert(
+            "Contact Name is mandatory"
+        );
+
+        return;
+    }
+
+    const payload = {
+
+        contact_name: contactName,
+
+        company_name:
+        document.getElementById(
+            "companyName"
+        ).value,
+
+        contact_type:
+        "customer",
+
+        customer_sub_type:
+        "business",
+
+        contact_persons:[
+            {
+                first_name:
+                document.getElementById(
+                    "firstName"
+                ).value,
+
+                email:
+                document.getElementById(
+                    "email"
+                ).value,
+
+                mobile:
+                document.getElementById(
+                    "mobile"
+                ).value,
+
+                is_primary_contact:true
+            }
+        ]
+    };
+
+    const response =
+    await fetch(
+        "http://localhost:4000/createCustomer",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":
+                "application/json"
+            },
+
+            body:JSON.stringify(payload)
+        }
+    );
+
+    const result =
+    await response.json();
+
+    console.log(result);
+
+    alert(result.message);
+}
+
+</script>
+
+</body>
+</html>
